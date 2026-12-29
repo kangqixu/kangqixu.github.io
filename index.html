@@ -765,7 +765,7 @@ function mount(box,url,enter){now=all.get(url)||{};if(now.host){const m=now,f=bo
   me.light=words=>{const L=(words||'').toLowerCase().split(',').map(x=>x.trim()).filter(Boolean),ids=view.parts.flatMap((p,i)=>L.some(w=>p.name.toLowerCase().includes(w))?[i]:[]);
    if(ids.length&&auto){stop();S.yaw=Y;S.pitch=P}if(ids.length&&S.e<.35){S.e=1;range.value=1}S.hot=-1;S.set=ids.length?new Set(ids):null;paint()};
   play();
- }).catch(()=>{box.classList.add('failed')})}
+ }).catch(()=>{box.classList.add('failed');const f=box.querySelector('.xv-f');f.style.background='#fff url(media/'+url.replace('-model.json','')+'-exploded.webp) center/contain no-repeat'})}
 return{create,mount,light:w=>now.light?.(w),get view(){return now.view}}})();
 
 /* From a rubbing to a tune. The page runs the same image steps as the toy (grey, 5x5 Gaussian blur,
@@ -1531,7 +1531,7 @@ function project(n){const p=S.projects[n],P=`projects.${n}`,v=S.projects.filter(
  <div class="media"><figure>${head(P+'.cover')}${CAD[p.id]?exploded(p,P):p.cover.kind==='rig'?rigBox(p,P):plane(P+'.cover')}</figure>${p.media.map(item).join('')}${edit?`<div class="tools">${btn('add',P+'.media',0,'＋ 图片位','新增图片位')}${btn('film',P+'.media',0,'＋ 视频位','新增视频位')}</div>`:''}</div></div>
  <nav class="next" aria-label="Projects"><a href="#home">All work</a><a href="#${nx.id}"><span>Next project</span><b${Y('home.next')}>${esc(nx.title)}</b></a></nav>${foot()}</main>`}
 
-function about(){return `<main><section class="ab g12">${S.about.portrait.img?`<div class="pt">${plane('about.portrait')}</div>`:`<div class="pt q-me">${plane('about.portrait').replace(/点击或拖入图片[^<]*/,'点击可换成照片').replace('>',`><canvas class="q-cv"${edit?'':' role="button" tabindex="0"'} aria-label="Line drawing of ${esc(S.name)} in a turtleneck. Press to say hello."></canvas>`)}</div>`}<div class="who">${T('about.name','h1')}<div>${T('about.intro','p')}</div></div></section>
+function about(){return `<main><section class="ab g12">${S.about.portrait.img?`<div class="pt">${plane('about.portrait')}</div>`:`<div class="pt q-me">${plane('about.portrait').replace(/点击或拖入图片[^<]*/,'点击可换成照片').replace(/ role="img" aria-label="[^"]*"/,'').replace('>',`><canvas class="q-cv"${edit?'':' role="button" tabindex="0"'} aria-label="Line drawing of ${esc(S.name)} in a turtleneck. Press to say hello."></canvas>`)}</div>`}<div class="who">${T('about.name','h1')}<div>${T('about.intro','p')}</div></div></section>
  <section class="ct g12"><dl>${S.about.contact.map((c,i)=>edit||c[1]?`<div>${T(`about.contact.${i}.0`,'dt')}<dd>${L(`about.contact.${i}.1`,'粘贴链接，留空则不显示')}</dd></div>`:'').join('')}</dl></section>
  ${S.about.groups.map((g,i)=>{const q=`about.groups.${i}`;return `<section class="cv-g g12">${T(q+'.h','h2')}<ol>${g.items.map((it,j)=>`<li><div>${T(`${q}.items.${j}.0`,'h3')}${linkify(`${q}.items.${j}.1`)}${rowTools(q+'.items',j)}</div>${T(`${q}.items.${j}.2`,'p','wh','时间')||'<p></p>'}</li>`).join('')}${edit?`<li class="tools">${btn('add',q+'.items',0,'＋ 一条','新增一条')}</li>`:''}</ol></section>`}).join('')}${foot()}</main>`}
 
